@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hello po Tita, Valentine’s Permission Request 💐</title>
+<!-- Favicon as a GIF -->
+<link rel="icon" type="image/gif" href="https://media.giphy.com/media/3oEjI6SIIHBdRxXI40/giphy.gif">
+<style>
+body {
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url("https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExcnJndmlrMXB3d3NiNTZhemt6Mng4NHNqZjJqMTNqZW0wYnYwM3N3diZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/bDr2n9RpIIvAW6BtbT/giphy.gif");
+    background-size: cover;
+    font-family: 'Comic Sans MS', cursive;
+}
+.card {
+    background: rgba(255, 255, 255, 0.35);
+    padding: 40px 30px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    z-index: 10;
+    max-width: 440px;
+}
+h1 { color: #ff4d6d; }
+p { font-size: 16px; line-height: 1.5; }
+#message {
+    color: #d62828;           /* brighter red for visibility */
+    font-size: 20px;           /* bigger font */
+    font-weight: bold;
+    min-height: 40px;          /* more space */
+    margin: 15px 0;
+    padding: 8px 12px;         /* padding around text */
+    background: rgba(255, 255, 255, 0.7); /* semi-transparent background */
+    border-radius: 12px;       /* rounded corners */
+    text-align: center;        /* center text */
+}
+button {
+    font-size: 18px;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 10px;
+}
+#yesBtn { background: #ff4d6d; color: white; }
+#noBtn { background: #ccc; margin-top: 10px; }
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+    opacity: 0.8;
+}
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+.stamp {
+    position: absolute;
+    font-size: 48px;
+    font-weight: bold;
+    color: #d62828;
+    border: 6px solid #d62828;
+    padding: 20px 30px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.95);
+    animation: stamp 0.6s ease-out forwards;
+    transform: scale(5) rotate(-15deg);
+    opacity: 0;
+    z-index: 20;
+}
+@keyframes stamp {
+    to { transform: scale(1) rotate(-15deg); opacity: 1; }
+}
+.homeBtn {
+    background: #555;
+    color: white;
+    margin-top: 20px;
+}
+img.card-gif {
+    width: 100%;           /* full width of card */
+    max-width: 250px;      /* same max size for all gifs */
+    height: auto;          /* keep aspect ratio */
+    border-radius: 12px;
+    margin: 15px 0;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+@media (max-width: 480px) {
+    .card {
+        padding: 30px 20px;
+    }
+    img.card-gif {
+        max-width: 180px;
+    }
+}
+</style>
+</head>
+<body>
+<div class="card" id="mainCard">
+<h1>Magandang Araw po, Tita 💐</h1>
+<p>
+    Ako po si <strong>Jerald C. Casimsiman</strong> 😊<br><br>
+    Magalang ko po sanang hinihiling ang inyong pahintulot kung maaari ko pong ilabas ang inyong anak na si <strong>Sydneigh Lloret</strong> ngayong <strong>Araw ng mga Puso</strong> 💖<br><br>
+    Will take care of her po and will make that day memorable, at may pasalubong po paguwi 😄
+</p>
+<img src="https://media.giphy.com/media/3oriO6qJiXajN0TyDu/giphy.gif" alt="cute gif" class="card-gif">
+<p id="message"></p>
+<button id="yesBtn">Oki, pwede enjoy 😊</button>
+<button id="noBtn">Gwaenchana, Hindi pwede Boiii 😐</button>
+<p style="font-size:14px;"> — Magalang na humihiling,<br><strong>Jerald</strong> </p>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const message = document.getElementById("message");
+const mainCard = document.getElementById("mainCard");
+const gifImg = mainCard.querySelector(".card-gif");
+
+let clicks = 0;
+const messages = [
+    "Will make her happy po, Tita 🚗",
+    "Uuwi po bago mag-gabi 😇",
+    "Mag uupdate po sa inyo📱",
+    "Naiyak na po ako ahhhhh",
+    "May pasalubong po kayo 🌸"
+];
+
+const gifs = [
+    "https://media.giphy.com/media/3oriO6qJiXajN0TyDu/giphy.gif",
+    "https://media.giphy.com/media/l0HlBO7eyXzSZkJri/giphy.gif",
+    "https://media.giphy.com/media/26BRuo6sLetdllPAQ/giphy.gif",
+    "https://media.giphy.com/media/xT9IgG50Fb7Mi0prBC/giphy.gif",
+    "https://media.giphy.com/media/4V3RuU0zSq1SC8Hh4x/giphy.gif"
+];
+
+noBtn.addEventListener("click", () => {
+    clicks++;
+
+    if (clicks === 1) {
+        noBtn.style.position = "absolute";
+    }
+
+    noBtn.style.transform = "scale(1)";
+
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 20) + 10;
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 20) + 10;
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    message.textContent = messages[clicks % messages.length];
+    gifImg.src = gifs[clicks % gifs.length];
+});
+
+yesBtn.addEventListener("click", () => {
+    document.body.innerHTML = `
+        <div style="
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            font-family: 'Comic Sans MS', cursive;
+        ">
+            <div class="card">
+                <h1 style="color:#ff4d6d;">Maraming Salamat po! 💖</h1>
+                <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" class="card-gif">
+                <h2>Pangako ko pong iingatan at igagalang ko siya 🌸</h2>
+                <button class="homeBtn" onclick="location.reload()">🏠 Home</button>
+                <div style="
+                    font-size:48px;
+                    font-weight:bold;
+                    color:#d62828;
+                    border:6px solid #d62828;
+                    padding:20px 30px;
+                    border-radius:12px;
+                    background:rgba(255,255,255,0.95);
+                    margin-top:20px;
+                    opacity:1;
+                    text-align:center;
+                ">TITA APPROVED ✔</div>
+            </div>
+        </div>
+    `;
+});
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent = "💓";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+    heart.style.opacity = Math.random() * 0.5 + 0.5;
+    heart.style.fontSize = (15 + Math.random() * 10) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 350);
+</script>
+</body>
+</html>
